@@ -2,6 +2,7 @@ name: Build and Push Multi-Arch Docker Image
 on:
   push:
     branches:
+      - pcsontos
       - develop
       - main
     tags:
