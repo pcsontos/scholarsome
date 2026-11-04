@@ -2,11 +2,11 @@
 
 ### Issue tracker
 
-Issues and specs are tracked in GitHub Issues (`pcsontos/scholarsome`) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues and specs are tracked in the private GitHub repository `pcsontos/issue-tracker` (always filtered/tagged with label `project-scholarsome`) via `gh -R pcsontos/issue-tracker`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Uses the default five canonical triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+Uses the default five canonical triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), alongside the mandatory project label `project-scholarsome`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
