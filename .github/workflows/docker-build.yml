@@ -6,21 +6,20 @@ on:
       - main
     tags:
       - 'v*.*.*'
-  workflow_dispatch: # Lehetővé teszi a manuális indítást a GitHub felületén egy gombnyomással
+  workflow_dispatch:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 jobs:
   build-and-push:
-    runs-on: ubuntu-latest
+    # Natív ARM64 gép (GitHubon ingyenes publikus repókhoz), nincs QEMU emulációs hiba!
+    runs-on: ubuntu-24.04-arm
     permissions:
       contents: read
       packages: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Set up QEMU (for multi-arch build)
-        uses: docker/setup-qemu-action@v3
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
       - name: Log in to GitHub Container Registry
@@ -44,7 +43,7 @@ jobs:
         with:
           context: .
           file: ./Dockerfile
-          platforms: linux/amd64,linux/arm64 # Mindkét architektúrára lefordul
+          platforms: linux/arm64 # Natív ARM64 a MacBook Airhez
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
